@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WhatsApp — Clone sencillo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Lista de chats">
+      <header class="sidebar-header">
+        <div class="brand">
+          <button id="menuToggle" class="icon-btn" aria-label="Abrir menú de chats">
+            <!-- simple hamburger -->
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </svg>
+          </button>
+          <h1>ChatApp</h1>
+        </div>
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="Buscar o empezar un chat" aria-label="Buscar chats" />
+        </div>
+      </header>
+
+      <ul class="chat-list" id="chatList" role="list">
+        <!-- Chats serán generados desde script.js -->
+      </ul>
+    </aside>
+
+    <!-- Main chat area -->
+    <main class="main" id="main">
+      <div class="chat-panel">
+        <div class="chat-header" id="chatHeader">
+          <div class="profile">
+            <div class="avatar" id="headerAvatar" aria-hidden="true">A</div>
+            <div class="meta">
+              <div id="headerName">Selecciona un chat</div>
+              <div id="headerStatus" class="small">En línea</div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="icon-btn" aria-label="Información de chat">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 8v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /><circle cx="12" cy="16.5" r="0.5" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <section class="messages" id="messages" aria-live="polite" aria-label="Mensajes de la conversación">
+          <!-- Mensajes dinámicos -->
+          <div class="empty-state" id="emptyState">Elige un chat para comenzar a chatear</div>
+        </section>
+
+        <form id="composeForm" class="composer" aria-label="Enviar mensaje">
+          <button type="button" id="attachBtn" class="icon-btn" aria-label="Adjuntar">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21.44 11.05l-8.49 8.49a5.5 5.5 0 0 1-7.78-7.78l9.19-9.19a4.2 4.2 0 0 1 5.94 5.94l-8.48 8.48a2.7 2.7 0 1 1-3.82-3.82l7.07-7.07" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <input id="messageInput" type="text" placeholder="Escribe un mensaje" autocomplete="off" aria-label="Mensaje" />
+          <button id="sendBtn" type="submit" class="send-btn" aria-label="Enviar mensaje">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M22 2L11 13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M22 2l-7 20 1-7 7-13z" fill="white" opacity="0.9"/></svg>
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
